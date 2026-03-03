@@ -52,4 +52,26 @@ UEP moves appart from the state-of-the art and it is based on the interactions o
 Once you run UEP, it will find the highly-packed residues of your PDB, and it will examine the contacts of your protein-protein interface. Then, it will predict a ΔΔG based on the wild type and the mutation counts observed in the interactome data, without the need of generating mutation files. This feature makes UEP really fast!
 </p>
 
+---
 
+### Modernized Fork (main branch)
+
+This fork is maintained by Shad Nygren, Virtual Hipster Corporation. The `master` branch tracks the [upstream repository](https://github.com/pepamengual/UEP) by Pep Amengual-Rigo et al. The `main` branch contains the improvements described below.
+
+#### Branch Strategy
+
+- **`master`** — Tracks the original upstream repository. No modifications. Can pull upstream changes directly.
+- **`main`** — Modernized version with path fixes and housekeeping. This is the default branch.
+
+#### Changes in `main` branch
+
+- **Fixed model path**: The interactome model path in `UEP.py` was hardcoded as a relative path (`interactome_model/model.lzma`) which only worked when running from the UEP directory. Now uses `os.path.dirname(__file__)` so UEP can be invoked from any working directory.
+- **Added `.gitignore`**: Excludes Python bytecode, UEP CSV output files, editor artifacts, and IDE directories.
+
+#### Reference
+
+Amengual-Rigo P, Fernández-Recio J. UEP: an open-source and fast classifier for predicting the impact of mutations in protein-protein complexes. Bioinformatics (2021) 37:1465-1473.
+
+#### Modernized By
+
+Shad Nygren, Virtual Hipster Corporation (2026)
